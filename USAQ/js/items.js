@@ -19,10 +19,10 @@ const ITEMS = [
   { text: "어떤 일을 잘 못하면 나라는 사람의 가치가 떨어진다고 생각한다.", reverse: true },
   { text: "성공한 사람은 더 가치 있는 사람이라고 생각한다.", reverse: true },
   { text: "칭찬받는 것의 가장 좋은 점은 내 강점이 무엇인지 알게 해 준다는 것이다.", reverse: false },
-  { text: "다른 사람들이 나를 인정해주지 나는 가치 있는 사람이다.", reverse: false },
+  { text: "다른 사람들이 나를 인정해주지 않더라도 나는 가치 있는 사람이다.", reverse: false },
   { text: "나는 내가 가치 있는 사람인지 판단하기 위해 다른 사람과 비교하지 않는다.", reverse: false },
   { text: "비판 받거나 실패하면 나 자신이 못난 사람인 것처럼 느껴진다.", reverse: true },
-  { text: "사람으로서 내 가치를 판단하는 것은 바람직하지 않다고 생각한다.", reverse: false },
+  { text: "나라는 사람의 가치를 점수 매기듯 따지는 일은 바람직하지 않다.", reverse: false },
 ];
 
 if (typeof module !== "undefined") module.exports = ITEMS;
