@@ -38,7 +38,7 @@
     wrap.className = "dot-wrap";
     var dot = document.createElement("span");
     dot.className = "dot";
-    dot.style.setProperty("--d", SIZES[k] + "rem");
+    dot.style.setProperty("--k", String(SIZES[k]));
     wrap.appendChild(dot);
 
     var lab = document.createElement("span");

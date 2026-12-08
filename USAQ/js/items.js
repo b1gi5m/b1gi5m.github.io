@@ -16,7 +16,7 @@ const ITEMS = [
   { text: "나는 인간이라는 이유만으로 충분히 가치 있다.", reverse: false },
   { text: "내게 비판적인 피드백을 한 사람의 말을 열린 마음으로 받아들이기 어렵다.", reverse: true },
   { text: "내 목표는 타인에게 내 가치를 증명하는 것이다.", reverse: true },
-  { text: "어떤 일을 잘 못하면 나라는 사람의 가치가 떨어진다고 생각한다..", reverse: true },
+  { text: "어떤 일을 잘 못하면 나라는 사람의 가치가 떨어진다고 생각한다.", reverse: true },
   { text: "성공한 사람은 더 가치 있는 사람이라고 생각한다.", reverse: true },
   { text: "칭찬받는 것의 가장 좋은 점은 내 강점이 무엇인지 알게 해 준다는 것이다.", reverse: false },
   { text: "다른 사람들이 나를 인정해주지 나는 가치 있는 사람이다.", reverse: false },
