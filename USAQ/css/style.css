@@ -1,0 +1,265 @@
+:root {
+  --bg: #F4F5F7;
+  --ink: #14161B;
+  --accent: #2A4BD7;
+  --soft: color-mix(in srgb, var(--ink) 58%, transparent);
+  --line: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 36rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 11vh 1.25rem 4rem;
+}
+
+[hidden] { display: none !important; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#question:focus { outline: none; }
+
+/* 시작 */
+
+h1 {
+  margin: 0 0 2.5rem;
+  font-size: clamp(2.1rem, 7vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+#intro p { margin: 0 0 0.5rem; max-width: 26rem; }
+#intro p:not(.credit) { color: var(--soft); }
+
+button.primary {
+  margin-top: 2.5rem;
+  padding: 0.85rem 2.5rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.credit {
+  margin: 5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+
+#intro .credit { margin-top: 5rem; }
+
+button.text {
+  margin-top: 2.5rem;
+  padding: 0.5rem 0;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+button.text:hover { color: var(--ink); }
+
+/* 문항 */
+
+#progress {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 3px;
+}
+
+#progress span {
+  height: 3px;
+  background: var(--line);
+}
+
+#progress span.done { background: var(--accent); }
+
+#question {
+  min-height: 9.5rem;
+  margin: 4rem 0 2rem;
+  font-size: clamp(1.3rem, 4.6vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+#scale {
+  display: flex;
+  align-items: center;
+}
+
+#scale button {
+  flex: 1;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#scale button::before {
+  content: "";
+  width: var(--d);
+  height: var(--d);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  transition: background-color 0.12s, border-color 0.12s;
+}
+
+#scale button:hover::before { background: var(--line); }
+
+#scale button[aria-checked="true"]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+
+#back { display: block; }
+#back.off { visibility: hidden; }
+
+/* 결과 */
+
+.meter {
+  position: relative;
+  height: 5.5rem;
+  margin: 2rem 0.75rem 0;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.5rem;
+  height: 2px;
+  background: var(--ink);
+}
+
+.track::before,
+.track::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+}
+
+/* 양 끝(1, 7) 눈금 */
+.track::before { left: 0; height: 0.6rem; }
+.track::after { right: 0; height: 0.6rem; }
+
+/* 중간(4) 눈금 */
+.meter::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  width: 1px;
+  height: 0.9rem;
+  background: var(--ink);
+}
+
+.marker {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--pos, 0) * 1%);
+  width: 0;
+  transition: left 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.marker::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  bottom: 0.0625rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.marker span {
+  position: absolute;
+  left: 0;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+#result .ends { margin: 0 0.75rem; }
+#result .ends { margin-top: 0.75rem; }
+
+#reading {
+  max-width: 30rem;
+  margin: 2.75rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+#strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  align-items: end;
+  gap: 3px;
+  height: 5rem;
+  margin-top: 3.5rem;
+}
+
+#strip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(4 / 7 * 100%);
+  border-top: 1px dashed var(--soft);
+}
+
+#strip span {
+  height: calc(var(--h) * 1%);
+  background: var(--ink);
+}
+
+#result .credit { margin-top: 2rem; }
+#result button.text { margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marker,
+  #scale button::before { transition: none; }
+}

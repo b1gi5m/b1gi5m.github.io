@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>자기수용 검사</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+
+  <section id="intro">
+    <h1>무조건적<br>자기수용 검사</h1>
+    <p>문장 20개를 읽고 나에게 얼마나 맞는지 고르세요. 5분 정도 걸립니다.</p>
+    <p>응답은 저장되거나 전송되지 않고, 탭을 닫으면 사라집니다.</p>
+    <button type="button" class="primary" id="start">시작</button>
+    <p class="credit">원 척도 Chamberlain &amp; Haaga (2001). 한국어 문항은 비공식 번역입니다.</p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div id="progress" aria-hidden="true"></div>
+    <h2 id="question" tabindex="-1"></h2>
+    <div id="scale" role="radiogroup" aria-labelledby="question"></div>
+    <div class="ends"><span>거의 항상 아니다</span><span>거의 항상 그렇다</span></div>
+    <button type="button" class="text" id="back">이전</button>
+  </section>
+
+  <section id="result" hidden>
+    <div class="meter">
+      <div class="track"></div>
+      <div class="marker" id="marker"><span id="value"></span></div>
+    </div>
+    <div class="ends"><span>조건적</span><span>무조건적</span></div>
+    <p id="reading"></p>
+    <div id="strip"></div>
+    <p class="credit">진단이 아니며 저장되지 않습니다.</p>
+    <button type="button" class="text" id="restart">다시 하기</button>
+  </section>
+
+</main>
+<script src="js/items.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
