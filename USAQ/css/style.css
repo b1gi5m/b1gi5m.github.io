@@ -12,6 +12,9 @@
 html { background: var(--bg); }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -22,8 +25,9 @@ body {
 }
 
 main {
+  flex: 1;
+  width: 100%;
   max-width: 76rem;
-  min-height: 100vh;
   margin: 0 auto;
   padding: 11vh clamp(1.25rem, 5vw, 3rem) 4rem;
 }
@@ -249,6 +253,31 @@ h1,
 }
 
 #restart { margin-top: 4rem; }
+
+/* 출처 */
+
+footer {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem) 2rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer li {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+
+footer p { margin: 0.5rem 0 0; }
 
 /* 넓은 화면 */
 
