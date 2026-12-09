@@ -85,7 +85,7 @@
   function showResult() {
     var r = USAQ.score(answers, ITEMS);
     $("#value").textContent = r.mean.toFixed(1);
-    var marker = $("#marker");
+    var marker = $(".meter");
     marker.style.setProperty("--pos", "0");
     show("result");
     requestAnimationFrame(function () {

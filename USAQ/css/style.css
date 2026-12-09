@@ -231,10 +231,11 @@ h1,
   background: var(--accent);
 }
 
-.marker span {
+.value {
   position: absolute;
-  left: 0;
   bottom: 1.5rem;
+  /* 숫자가 그래프 양 끝 밖으로 나가지 않도록 안쪽으로 붙임 */
+  left: clamp(0.8em, calc(var(--pos, 0) * 1%), calc(100% - 0.8em));
   transform: translateX(-50%);
   font-size: clamp(3rem, 4vw + 1.5rem, 5rem);
   font-weight: 700;
@@ -242,6 +243,8 @@ h1,
   letter-spacing: -0.03em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: left 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .ends {
@@ -250,6 +253,21 @@ h1,
   margin: 0.75rem 0.75rem 0;
   font-size: 0.8125rem;
   color: var(--soft);
+}
+
+.ends div {
+  display: flex;
+  flex-direction: column;
+}
+
+.ends .r {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.ends b {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .about {
@@ -309,6 +327,7 @@ footer p { margin: 0.5rem 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .marker,
+  .value,
   button.nav,
   #scale .dot { transition: none; }
 }
