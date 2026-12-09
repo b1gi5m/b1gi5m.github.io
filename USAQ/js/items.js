@@ -8,7 +8,7 @@ const ITEMS = [
   { text: "비판적인 피드백을 받으면 자신을 개선할 기회로 활용한다.", reverse: false },
   { text: "사람 중에는 더 가치 있는 사람과 그렇지 않은 사람이 있다.", reverse: true },
   { text: "큰 실수를 하면 실망스럽겠지만, 나 자신에 대한 전반적인 생각은 변하지 않을 것이다.", reverse: false },
-  { text: "스스로 좋은 사람인지 나쁜 사람인지 판단한다.", reverse: true },
+  { text: "스스로를 좋은 사람인지 나쁜 사람인지 판단한다.", reverse: true },
   { text: "중요한 사람들로부터 사랑받아야 나는 가치 있는 사람이다.", reverse: true },
   { text: "내 목표는 내가 행복해지는 것이다.", reverse: false },
   { text: "무엇이든 잘 하는 것이 좋은 사람의 조건이다.", reverse: true },
