@@ -252,7 +252,19 @@ h1,
   color: var(--soft);
 }
 
-#restart { margin-top: 4rem; }
+.about {
+  margin: 3.5rem 0 0;
+  text-wrap: balance;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--soft);
+}
+
+.about .s { display: block; }
+.about .s + .s { margin-top: 0.5rem; }
+.about .u { display: inline-block; }
+
+#restart { margin-top: 2.5rem; }
 
 /* 출처 */
 
@@ -287,6 +299,8 @@ footer p { margin: 0.5rem 0 0; }
 
 @media (min-width: 900px) {
   :root { --u: 1.5rem; }
+  .about { line-height: 1.55; }
+  .about .s + .s { margin-top: 0.1rem; }
   #question { font-size: 2.25rem; }
   #scale .lab { font-size: 1.0625rem; }
   .ends { font-size: 1rem; }
